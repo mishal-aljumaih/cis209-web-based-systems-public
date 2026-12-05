@@ -1,0 +1,54 @@
+# Disable directory listing
+Options -Indexes
+DirectoryIndex index.php
+
+# Block access to dotfiles, .sql, .env, .log, backups, configs, dumps
+<FilesMatch "(^\..*|\.(env|sql|log|bak|backup|swp|json|yml|yaml|md))$">
+    Require all denied
+</FilesMatch>
+
+# Security Headers via Apache
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Permitted-Cross-Domain-Policies "none"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Enforce HTTPS behind Cloudflare Tunnel
+    RewriteCond %{HTTP:X-Forwarded-Proto} =http
+    RewriteRule ^ https://www.rakeeza.me%{REQUEST_URI} [R=301,L]
+
+    # Deny direct web access to sensitive internal directories anywhere in path
+    RewriteRule (^|/)(config|includes|database|logs|src|tools|secrets|_backups_security_audit)(/|$) - [F,L]
+
+    # Deny direct access to partial templates starting with underscore
+    RewriteRule (^|/)_.*\.php$ - [F,L]
+
+    # Redirect directories without trailing slash to https://www.rakeeza.me/.../ (prevents mod_dir DirectorySlash from redirecting to cis209.local)
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteRule ^ https://www.rakeeza.me%{REQUEST_URI}/ [R=301,L]
+
+    # Redirect external .php requests to extensionless URLs (GET/HEAD only)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.php[\s?] [NC]
+    RewriteRule ^ https://www.rakeeza.me/%1/ [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^ https://www.rakeeza.me/ [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.php[\s?] [NC]
+    RewriteRule ^ https://www.rakeeza.me/%1 [R=301,L]
+
+    # Hide .php extension
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^\.]+)$ $1.php [NC,L]
+</IfModule>

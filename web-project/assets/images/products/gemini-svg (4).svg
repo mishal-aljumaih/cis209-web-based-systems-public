@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
+  <defs>
+    <!-- Brand Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#0f2b48" />
+    </linearGradient>
+
+    <!-- Figure/Line Accent Gradient -->
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19526b" />
+      <stop offset="50%" stop-color="#3eb497" />
+      <stop offset="100%" stop-color="#f06a55" />
+    </linearGradient>
+
+    <!-- Ground Line & Highlight Gradient -->
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#3eb497" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3eb497" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1280" height="720" fill="url(#bgGrad)" />
+
+  <!-- Abstract Grid/Technical Grid Lines (Rehabilitation Style) -->
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="180" x2="1280" y2="180" />
+    <line x1="0" y1="360" x2="1280" y2="360" />
+    <line x1="0" y1="540" x2="1280" y2="540" />
+    <line x1="320" y1="0" x2="320" y2="720" />
+    <line x1="640" y1="0" x2="640" y2="720" />
+    <line x1="960" y1="0" x2="960" y2="720" />
+  </g>
+
+  <!-- Exercise Floor / Yoga Mat Surface -->
+  <line x1="160" y1="560" x2="1120" y2="560" stroke="url(#tealGrad)" stroke-width="6" stroke-linecap="round" />
+  <line x1="240" y1="576" x2="1040" y2="576" stroke="#19526b" stroke-width="2" opacity="0.6" stroke-dasharray="12 12" />
+
+  <!-- MAIN ILLUSTRATION: GLUTE BRIDGE POSE -->
+  <g filter="url(#glow)">
+    
+    <!-- Dotted Starting Position Silhouette (Floor Level Hip Guidance) -->
+    <path d="M 360 520 C 480 520, 640 520, 800 520" 
+          fill="none" 
+          stroke="#19526b" 
+          stroke-width="8" 
+          stroke-dasharray="8 12" 
+          stroke-linecap="round" 
+          opacity="0.6" />
+
+    <!-- Upward Motion Vector Lines (Biomechanical Lift Arrows) -->
+    <g fill="none" stroke="#f06a55" stroke-width="4" stroke-linecap="round" opacity="0.85">
+      <!-- Left Thrust Arrow -->
+      <path d="M 600 480 L 600 410" />
+      <path d="M 592 422 L 600 410 L 608 422" />
+
+      <!-- Center Thrust Arrow -->
+      <path d="M 640 460 L 640 380" stroke-width="5" />
+      <path d="M 630 395 L 640 380 L 650 395" stroke-width="5" />
+
+      <!-- Right Thrust Arrow -->
+      <path d="M 680 480 L 680 410" />
+      <path d="M 672 422 L 680 410 L 688 422" />
+    </g>
+
+    <!-- Head & Neck Resting on Mat -->
+    <circle cx="330" cy="505" r="32" fill="none" stroke="url(#tealGrad)" stroke-width="12" />
+
+    <!-- Arms Extending Flat along Ground for Stability -->
+    <path d="M 390 520 L 580 540" fill="none" stroke="url(#tealGrad)" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Anatomical Alignment Line / Body Contour (Shoulder to Hip to Knee) -->
+    <!-- Torso Bridge Arc: Upper Back (Shoulder) -> Hips Raised High -> Thighs -->
+    <path d="M 380 520 
+             C 440 510, 530 380, 650 380 
+             C 740 380, 840 410, 890 520" 
+          fill="none" 
+          stroke="url(#accentGrad)" 
+          stroke-width="20" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- Lower Legs / Shins (Vertical Knees-to-Feet Support) -->
+    <path d="M 890 520 L 890 550" fill="none" stroke="url(#accentGrad)" stroke-width="20" stroke-linecap="round" />
+
+    <!-- Feet Flat on Floor -->
+    <path d="M 870 555 L 920 555" fill="none" stroke="#f06a55" stroke-width="14" stroke-linecap="round" />
+
+    <!-- Muscle Activation Focus / Biomechanical Pivot Points -->
+    <!-- Shoulder Pivot -->
+    <circle cx="390" cy="520" r="8" fill="#3eb497" />
+
+    <!-- Glute Target Activation Point (Apex of Drive) -->
+    <circle cx="650" cy="380" r="12" fill="#f06a55" />
+    <circle cx="650" cy="380" r="22" fill="none" stroke="#f06a55" stroke-width="3" opacity="0.6" />
+
+    <!-- Knee Alignment Joint -->
+    <circle cx="890" cy="510" r="8" fill="#3eb497" />
+
+  </g>
+
+  <!-- Text Overlay / Exercise Title Label -->
+  <text x="1120" y="100" text-anchor="end" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="38" letter-spacing="2">
+    GLUTE BRIDGE
+  </text>
+  <text x="1120" y="140" text-anchor="end" fill="#3eb497" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="20" letter-spacing="1">
+    STRENGTH &amp; REHABILITATION
+  </text>
+
+  <!-- Brand Accent Dot -->
+  <circle cx="1138" cy="92" r="6" fill="#f06a55" />
+</svg>

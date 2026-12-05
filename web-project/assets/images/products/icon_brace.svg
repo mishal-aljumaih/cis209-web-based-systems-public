@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Brand Color Gradient -->
+    <linearGradient id="braceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="50%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#3eb497" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f2b48" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Main Knee Joint & Brace Assembly -->
+    
+    <!-- Outer Compression Sleeve Outline / Base Contour -->
+    <path d="M 88 44 
+             C 112 38, 144 38, 168 44 
+             C 178 78, 172 118, 164 136 
+             C 156 154, 168 188, 158 212 
+             C 138 218, 118 218, 98 212 
+             C 88 188, 100 154, 92 136 
+             C 84 118, 78 78, 88 44 Z" 
+          fill="none" 
+          stroke="url(#braceGrad)" 
+          stroke-width="12" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- Patellar Tracking Ring (Center Knee Support Cushion) -->
+    <circle cx="128" cy="128" r="22" 
+            fill="none" 
+            stroke="url(#braceGrad)" 
+            stroke-width="10" />
+
+    <!-- Top Ergonomic Compression Strap -->
+    <path d="M 70 72 
+             C 100 80, 156 80, 186 72" 
+          fill="none" 
+          stroke="url(#braceGrad)" 
+          stroke-width="10" 
+          stroke-linecap="round" />
+
+    <!-- Bottom Ergonomic Compression Strap -->
+    <path d="M 76 184 
+             C 102 176, 154 176, 180 184" 
+          fill="none" 
+          stroke="url(#braceGrad)" 
+          stroke-width="10" 
+          stroke-linecap="round" />
+
+    <!-- Dual Lateral Stabilization Hinge Lines (Left & Right Stiffeners) -->
+    <path d="M 60 92 C 54 128, 54 136, 64 164" 
+          fill="none" 
+          stroke="url(#braceGrad)" 
+          stroke-width="7" 
+          stroke-linecap="round" 
+          stroke-dasharray="1 3" />
+          
+    <path d="M 196 92 C 202 128, 202 136, 192 164" 
+          fill="none" 
+          stroke="url(#braceGrad)" 
+          stroke-width="7" 
+          stroke-linecap="round" 
+          stroke-dasharray="1 3" />
+
+    <!-- Accent Active Dot (Representing Target Pain Relief / Alignment Focal Point) -->
+    <circle cx="188" cy="128" r="7" fill="#f06a55" />
+  </g>
+</svg>

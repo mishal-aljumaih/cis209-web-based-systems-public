@@ -1,0 +1,41 @@
+node_modules/
+.env
+*.env
+vendor/
+.DS_Store
+*.log
+logs/
+
+# Local archive
+archive/
+!/web-project/
+
+# Database data, maintenance scripts, and runtime uploads
+/web-project/database/**/*.sql
+!/web-project/database/schema.sql
+!/web-project/database/migrations/2026_11_24_add_support_role.sql
+!/web-project/database/migrations/2026_11_24_add_security_audit_and_rate_limits.sql
+/web-project/tools/setup_staff_roles.php
+/web-project/tools/fix_dummy_passwords.php
+/web-project/tools/track_ab_test.php
+/web-project/tools/phase*_test.php
+/web-project/tests/run_tests.php
+uploads/
+*.bak
+*.dump
+*.sqlite*
+*.pem
+*.key
+.env.*
+
+# Secrets (outside web root)
+secrets/
+
+# Local Backups & Cache
+_backups_security_audit/
+graphify-out/
+!/web-project/graphify-out/
+/web-project/graphify-out/*
+!/web-project/graphify-out/2026-12-05/
+__pycache__/
+*.pyc

@@ -1,0 +1,54 @@
+/* Standalone error pages (403 / 404 / 500) — colors, then layout */
+:root {
+    --err-bg: #EBF4F6;
+    --err-card: #ffffff;
+    --err-title: #0A4D68;
+    --err-text: #088395;
+    --err-accent: #EF4444;
+    --err-btn: #0A4D68;
+    --err-btn-hover: #088395;
+}
+
+html[data-theme="dark"] {
+    --err-bg: #0B1619;
+    --err-card: #152A30;
+    --err-title: #2DD4BF;
+    --err-text: #D8F0EC;
+    --err-btn: #10B981;
+    --err-btn-hover: #34D399;
+}
+
+body {
+    font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--err-bg);
+    color: var(--err-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.error-box {
+    text-align: center;
+    background: var(--err-card);
+    padding: 2rem 3rem;
+    margin: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--err-accent);
+}
+
+.error-box h1 { color: var(--err-title); font-size: 4rem; margin: 0 0 .5rem; }
+.error-box h2 { color: var(--err-title); margin: 0 0 1rem; }
+.error-box p  { font-size: 1.1rem; margin-bottom: 2rem; }
+
+.error-box a {
+    background-color: var(--err-btn);
+    color: #fff;
+    text-decoration: none;
+    padding: .8rem 1.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.error-box a:hover { background-color: var(--err-btn-hover); }

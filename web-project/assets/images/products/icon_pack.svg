@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Brand Color Gradient -->
+    <linearGradient id="packGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="50%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#3eb497" />
+    </linearGradient>
+
+    <!-- Hot / Cold Dual Tone Gradient -->
+    <linearGradient id="heatGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#f06a55" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f2b48" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Gel Pack Main Body Outline -->
+    <rect x="52" y="52" width="152" height="152" rx="28" 
+          fill="none" 
+          stroke="url(#packGrad)" 
+          stroke-width="12" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- Gel Pack Sealed Edges / Grid Texture Accent -->
+    <rect x="68" y="68" width="120" height="120" rx="18" 
+          fill="none" 
+          stroke="url(#packGrad)" 
+          stroke-width="4" 
+          stroke-dasharray="6 6" 
+          opacity="0.5" />
+
+    <!-- Cold Element: Snowflake Symbol (Left Side) -->
+    <g stroke="url(#packGrad)" stroke-width="6" stroke-linecap="round">
+      <!-- Main Axis -->
+      <line x1="104" y1="108" x2="104" y2="148" />
+      <line x1="84" y1="128" x2="124" y2="128" />
+      <!-- Diagonal Branches -->
+      <line x1="90" y1="114" x2="118" y2="142" />
+      <line x1="90" y1="142" x2="118" y2="114" />
+    </g>
+
+    <!-- Heat Element: Flame Symbol (Right Side) -->
+    <path d="M 152 148 
+             C 142 148, 138 138, 144 128 
+             C 148 120, 156 116, 154 108 
+             C 164 112, 172 124, 172 136 
+             C 172 144, 163 148, 152 148 Z" 
+          fill="url(#heatGrad)" />
+
+    <!-- Accent Thermal Dot (Core Activation Indicator) -->
+    <circle cx="128" cy="128" r="6" fill="#f06a55" />
+  </g>
+</svg>

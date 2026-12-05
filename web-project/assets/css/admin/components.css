@@ -1,0 +1,184 @@
+/**
+ * Project: Rakeeza Physio & Rehab Web System
+ * Tier: Presentation Layer - Admin Portal
+ * File: components.css — KPI cards, section cards, buttons, tables, badges, quick links
+ */
+
+/* ---------- KPI Cards ---------- */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+.kpi-card {
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--clr-border, #E2E8F0);
+}
+/* Accent stripes */
+.kpi-card::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; width: 4px;
+}
+html[dir="ltr"] .kpi-card::before { left: 0; }
+html[dir="rtl"] .kpi-card::before { right: 0; }
+
+.kpi-card.blue::before { background-color: var(--clr-primary, #0A4D68); }
+.kpi-card.green::before { background-color: var(--clr-success, #10B981); }
+.kpi-card.cyan::before { background-color: var(--clr-accent, #05BFDB); }
+.kpi-card.yellow::before { background-color: var(--clr-warning, #F59E0B); }
+
+/* Card Hover Lift Animation */
+.kpi-card, .section-card, .quick-link-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--clr-surface, #F8FAFC);
+}
+.kpi-icon svg {
+    width: 24px; height: 24px;
+}
+.kpi-info h3 {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #64748B;
+    font-weight: 600;
+}
+.kpi-info p {
+    margin: 0.25rem 0 0 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--clr-primary, #0A4D68);
+}
+
+/* ---------- Buttons ---------- */
+/* Button Hover Glow */
+.btn-primary {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 77, 104, 0.3);
+}
+.btn-outline-danger {
+    transition: transform 0.2s ease;
+}
+.btn-outline-danger:hover {
+    transform: scale(1.1);
+}
+
+/* ---------- Section Cards ---------- */
+.section-card {
+    background: #fff;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    border: 1px solid var(--clr-border, #E2E8F0);
+}
+.section-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--clr-border, #E2E8F0);
+    padding-bottom: 0.75rem;
+}
+.section-header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--clr-primary, #0A4D68);
+}
+
+/* ---------- Data Table ---------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.data-table th, .data-table td {
+    padding: 0.75rem;
+    text-align: start;
+    border-bottom: 1px solid var(--clr-border, #E2E8F0);
+    font-size: 0.875rem;
+}
+.data-table th {
+    color: #64748B;
+    font-weight: 600;
+    background-color: var(--clr-surface, #F8FAFC);
+}
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+.data-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+.data-table tbody tr:hover {
+    background-color: rgba(10, 77, 104, 0.04);
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.5em;
+    font-size: 0.75em;
+    font-weight: 700;
+    border-radius: 0.25rem;
+    text-align: center;
+}
+.badge-success { background: rgba(16, 185, 129, 0.1); color: var(--clr-success, #10B981); }
+.badge-info { background: rgba(5, 191, 219, 0.1); color: var(--clr-secondary, #088395); }
+.badge-warning { background: rgba(245, 158, 11, 0.1); color: var(--clr-warning, #F59E0B); }
+.badge-danger { background: rgba(239, 68, 68, 0.1); color: var(--clr-danger, #EF4444); }
+.badge-secondary { background: #E2E8F0; color: #475569; }
+
+/* ---------- Quick Links ---------- */
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+}
+.quick-link-card {
+    background: var(--clr-surface, #F8FAFC);
+    border: 1px solid var(--clr-border, #E2E8F0);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--clr-primary, #0A4D68);
+    transition: all 0.2s;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+.quick-link-card:hover {
+    border-color: var(--clr-accent, #05BFDB);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+.quick-link-card svg {
+    width: 32px; height: 32px;
+    margin-bottom: 0.5rem;
+    color: var(--clr-secondary, #088395);
+}

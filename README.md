@@ -70,6 +70,7 @@
         <li><a href="#live-production-portal">Live Production Portal</a></li>
         <li><a href="#presentation-report--documentation">Presentation, Report & Documentation</a></li>
         <li><a href="#repository-structure">Repository Structure</a></li>
+        <li><a href="#code-dependency-graph">Code Dependency Graph</a></li>
       </ul>
     </li>
     <li><a href="#-team--academic-attribution">Team & Academic Attribution</a></li>
@@ -278,10 +279,7 @@ flowchart TD
 
 ### Presentation, Report & Documentation
 
-* **Final Project Report:** [`docs/Rakeeza_Final_Project_Report_2026-11-24.docx`](docs/Rakeeza_Final_Project_Report_2026-11-24.docx)
-* **Presentation Slides:** [`docs/Rakeeza_Presentation.pptx`](docs/Rakeeza_Presentation.pptx)
-* **Study Guide:** [`docs/Presentation_Study_Guide.md`](docs/Presentation_Study_Guide.md)
-* **ERD Diagram (PDF):** [`docs/iid.pdf`](docs/iid.pdf)
+* **ERD Diagram (PDF):** [ERD Diagram](docs/ERD%20Diagram%20.pdf)
 * **Milestone 2 Documentation:** [`Milestone_2_Documentation/Milestone_2_Full_Explanation.md`](Milestone_2_Documentation/Milestone_2_Full_Explanation.md)
 * **Milestone 2 Screenshots & Evidence:** [`Milestone_2_Documentation/4_Screenshots_and_Evidence.md`](Milestone_2_Documentation/4_Screenshots_and_Evidence.md)
 
@@ -290,9 +288,21 @@ flowchart TD
 ```text
 cis209-web-based-systems-public/
 ├── README.md                      # Project overview, architecture, ERD, and security docs
-├── docs/                          # Final report, presentation slides, study guide, ERD, rubrics
-└── Milestone_2_Documentation/     # Milestone 2 technical specs, logical flows, and screenshots
+├── docs/                          # ERD and rubric
+├── Milestone_2_Documentation/     # Milestone 2 technical specs and logical flows
+└── web-project/                   # PHP application, assets, and schema
+    └── graphify-out/2026-12-05/    # Code graph, report, and screenshot
 ```
+
+For a local setup, import [the database schema](web-project/database/schema.sql) and configure the database using the `RAKEEZA_DB_HOST`, `RAKEEZA_DB_PORT`, `RAKEEZA_DB_NAME`, `RAKEEZA_DB_USER`, and `RAKEEZA_DB_PASS` environment variables. The Gemini integration uses `RAKEEZA_GEMINI_API_KEY`.
+
+### Code Dependency Graph
+
+Graphify indexed the published application code on December 5, 2026 and identified 328 nodes and 353 edges. The Graphify installation used for this build lacked the SQL parser, so the graph covers the application code.
+
+![Graphify screenshot of the Rakeeza code dependency graph](web-project/graphify-out/2026-12-05/graph.png)
+
+[Graph report](web-project/graphify-out/2026-12-05/GRAPH_REPORT.md) · [Graph JSON](web-project/graphify-out/2026-12-05/graph.json) · [Interactive HTML export](web-project/graphify-out/2026-12-05/graph.html)
 
 <p align="right">(<a href="#readme-top">back to top ↑</a>)</p>
 

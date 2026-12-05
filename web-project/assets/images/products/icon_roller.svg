@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Brand Color Gradient -->
+    <linearGradient id="rollerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="50%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#3eb497" />
+    </linearGradient>
+
+    <!-- Balance / Motion Arc Gradient -->
+    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3eb497" />
+      <stop offset="100%" stop-color="#f06a55" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f2b48" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Foam Roller Main Cylinder Body (3D Perspective View) -->
+    
+    <!-- Cylinder Top Cap (Perspective Oval) -->
+    <ellipse cx="64" cy="96" rx="20" ry="40" 
+             fill="none" 
+             stroke="url(#rollerGrad)" 
+             stroke-width="12" />
+
+    <!-- Cylinder Hollow Core -->
+    <ellipse cx="64" cy="96" rx="8" ry="16" 
+             fill="none" 
+             stroke="url(#rollerGrad)" 
+             stroke-width="6" />
+
+    <!-- Outer Length Body Contour Lines -->
+    <line x1="64" y1="56" x2="176" y2="120" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="12" 
+          stroke-linecap="round" />
+          
+    <line x1="64" y1="136" x2="176" y2="200" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="12" 
+          stroke-linecap="round" />
+
+    <!-- Cylinder Rear End Arc Cap -->
+    <path d="M 176 120 C 188 126, 196 142, 196 160 C 196 178, 188 194, 176 200" 
+          fill="none" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="12" 
+          stroke-linecap="round" />
+
+    <!-- Textured Grid Grid Ridge Accents (Foam Roller Massage Knobs) -->
+    <path d="M 96 74 L 96 154" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="6" 
+          stroke-linecap="round" 
+          stroke-dasharray="4 8" />
+
+    <path d="M 124 90 L 124 170" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="6" 
+          stroke-linecap="round" 
+          stroke-dasharray="4 8" />
+
+    <path d="M 152 106 L 152 186" 
+          stroke="url(#rollerGrad)" 
+          stroke-width="6" 
+          stroke-linecap="round" 
+          stroke-dasharray="4 8" />
+
+    <!-- Dynamic Balance Curve / Rocker Arc (Representing Balance Tools) -->
+    <path d="M 44 204 C 100 228, 164 228, 220 188" 
+          fill="none" 
+          stroke="url(#arcGrad)" 
+          stroke-width="8" 
+          stroke-linecap="round" />
+
+    <!-- Accent Active Point (Core Focus Indicator) -->
+    <circle cx="204" cy="116" r="7" fill="#f06a55" />
+  </g>
+</svg>

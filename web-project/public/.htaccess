@@ -1,0 +1,42 @@
+# Disable directory listing
+Options -Indexes
+
+# Block access to dotfiles, .sql, .env, .log files
+<FilesMatch "(\.(env|sql|log)|^\..*)$">
+    Require all denied
+</FilesMatch>
+
+# Security Headers via Apache
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Enable mod_rewrite
+RewriteEngine On
+
+# Redirect directories without trailing slash to https://www.rakeeza.me/.../ (prevents mod_dir DirectorySlash from redirecting to cis209.local)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^ https://www.rakeeza.me%{REQUEST_URI}/ [R=301,L]
+
+# Redirect duplicated /public/ in path to clean URL
+RewriteRule ^public/(.*)$ https://www.rakeeza.me/public/$1 [R=301,L]
+
+# Redirect external .php requests to extensionless URLs (GET/HEAD only)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.php[\s?] [NC]
+RewriteRule ^ https://www.rakeeza.me/%1/ [R=301,L]
+
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.php[\s?] [NC]
+RewriteRule ^ https://www.rakeeza.me/%1 [R=301,L]
+
+# Enable extensionless PHP URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+DirectoryIndex index.php

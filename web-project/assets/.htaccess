@@ -1,0 +1,24 @@
+# Disable directory listing and script execution
+Options -Indexes -ExecCGI
+
+# Deny access to and execution of all script formats
+<FilesMatch "\.(php|php[3-8]|phtml|pl|py|jsp|asp|aspx|cgi|sh|phar|inc)$">
+    Require all denied
+</FilesMatch>
+
+# Disable PHP engine inside assets
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Force revalidation for CSS and JS so browsers and CDN always check for fresh versions
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+        Header unset ETag
+    </FilesMatch>
+    FileETag None
+</IfModule>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%">
+  <defs>
+    <!-- Brand Color Gradient -->
+    <linearGradient id="bandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="50%" stop-color="#19526b" />
+      <stop offset="100%" stop-color="#3eb497" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f2b48" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Main Loop: Stretched Figure-8 / Dynamic Resistance Band -->
+    <path d="M 68 84 
+             C 104 84, 152 172, 188 172 
+             C 212 172, 226 152, 226 128 
+             C 226 104, 212 84, 188 84 
+             C 152 84, 104 172, 68 172 
+             C 44 172, 30 152, 30 128 
+             C 30 104, 44 84, 68 84 Z" 
+          fill="none" 
+          stroke="url(#bandGrad)" 
+          stroke-width="16" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+
+    <!-- Left Foam Comfort Handle Grip -->
+    <rect x="22" y="108" width="16" height="40" rx="8" 
+          fill="#0f2b48" />
+
+    <!-- Right Foam Comfort Handle Grip -->
+    <rect x="218" y="108" width="16" height="40" rx="8" 
+          fill="#3eb497" />
+
+    <!-- Motion / Tension Vectors (Dynamic Resistance Lines) -->
+    <path d="M 102 54 C 128 46, 148 46, 170 52" 
+          fill="none" 
+          stroke="url(#bandGrad)" 
+          stroke-width="6" 
+          stroke-linecap="round" 
+          stroke-dasharray="2 6" />
+
+    <path d="M 86 204 C 108 210, 128 210, 154 202" 
+          fill="none" 
+          stroke="url(#bandGrad)" 
+          stroke-width="6" 
+          stroke-linecap="round" 
+          stroke-dasharray="2 6" />
+
+    <!-- Accent Active Dot (Matching Brand Focus Point) -->
+    <circle cx="128" cy="128" r="7" fill="#f06a55" />
+  </g>
+</svg>

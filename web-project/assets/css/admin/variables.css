@@ -1,0 +1,54 @@
+/**
+ * Project: Rakeeza Physio & Rehab Web System
+ * Tier: Presentation Layer - Admin Portal
+ * File: variables.css — colors, fonts, theme (light/dark) and base body styles
+ */
+
+/* ---------- Dark Theme Colors (Biophilic Emerald-Obsidian) ---------- */
+html[data-theme="dark"] {
+    --clr-surface: #0B1619;
+    --clr-light: #0B1619;
+    --clr-border: #22414A;
+    --clr-white: #152A30;
+    --clr-dark: #ECFDF5;
+    --clr-text: #D8F0EC;
+    --clr-text-muted: #8FB5AF;
+    --clr-text-light: #658C86;
+    --clr-primary: #2DD4BF;
+    --clr-secondary: #34D399;
+    --clr-accent: #10B981;
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--clr-surface);
+    color: var(--clr-text);
+}
+
+html[data-theme="dark"] .sidebar {
+    background: linear-gradient(180deg, #07191E 0%, #050E11 100%);
+    border-inline-end: 1px solid var(--clr-border);
+}
+
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .quick-link-card,
+html[data-theme="dark"] .data-table th {
+    background: var(--clr-white);
+    color: var(--clr-text);
+    border-color: var(--clr-border);
+}
+
+html[data-theme="dark"] .header-top h1,
+html[data-theme="dark"] .section-header h2,
+html[data-theme="dark"] .kpi-info p,
+html[data-theme="dark"] .quick-link-card {
+    color: var(--clr-text);
+}
+
+/* ---------- Base Font & Body ---------- */
+body {
+    background-color: var(--clr-surface, #F2FBF9);
+    margin: 0;
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    color: #1E3539;
+}

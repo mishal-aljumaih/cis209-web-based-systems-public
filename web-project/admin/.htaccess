@@ -1,0 +1,39 @@
+# Admin Security & Modular Clean Routing
+Options -Indexes
+RewriteEngine On
+
+# 1. Block Direct Access to Partial Templates (_*.php)
+RewriteRule ^.*\/_[^\/]+\.php$ - [F,L]
+
+# 1b. Redirect directories without trailing slash to https://www.rakeeza.me/.../ (prevents mod_dir DirectorySlash from redirecting to cis209.local)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^ https://www.rakeeza.me%{REQUEST_URI}/ [R=301,L]
+
+# 2. Redirect Legacy Single-File Admin Routes to Modular Folders
+RewriteRule ^appointments\.php$ https://www.rakeeza.me/admin/appointments/ [R=301,L]
+RewriteRule ^chat_logs\.php$ https://www.rakeeza.me/admin/chat_logs/ [R=301,L]
+RewriteRule ^cms\.php$ https://www.rakeeza.me/admin/cms/ [R=301,L]
+RewriteRule ^exercises\.php$ https://www.rakeeza.me/admin/exercises/ [R=301,L]
+RewriteRule ^exercise_plans\.php$ https://www.rakeeza.me/admin/exercise_plans/ [R=301,L]
+RewriteRule ^inquiries\.php$ https://www.rakeeza.me/admin/inquiries/ [R=301,L]
+RewriteRule ^orders\.php$ https://www.rakeeza.me/admin/orders/ [R=301,L]
+RewriteRule ^products\.php$ https://www.rakeeza.me/admin/products/ [R=301,L]
+RewriteRule ^therapists\.php$ https://www.rakeeza.me/admin/therapists/ [R=301,L]
+RewriteRule ^login\.php$ https://www.rakeeza.me/admin/auth/login [R=301,L]
+RewriteRule ^logout\.php$ https://www.rakeeza.me/admin/auth/logout [R=301,L]
+
+# 3. Redirect external .php requests to extensionless URLs (GET/HEAD only)
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.php[\s?] [NC]
+RewriteRule ^ https://www.rakeeza.me/%1/ [R=301,L]
+
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.php[\s?] [NC]
+RewriteRule ^ https://www.rakeeza.me/%1 [R=301,L]
+
+# 4. Enable extensionless PHP URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]

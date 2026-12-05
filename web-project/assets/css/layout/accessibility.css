@@ -1,0 +1,301 @@
+/**
+ * Project: Rakeeza Physio & Rehab Web System
+ * Tier: Presentation Layer - Accessibility & Contrast
+ * Description: Dark theme for clinical/professional use,
+ *              font-scaling overrides (A+/A-), visible focus outlines, reduced motion.
+ */
+
+/* ============================================================
+   FOCUS STATES — Keyboard Navigation
+   ============================================================ */
+:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   FONT SIZE SCALING (A- / A / A+)
+   ============================================================ */
+html[data-font-size="small"] {
+    font-size: 87.5%;  /* 14px base */
+}
+
+html[data-font-size="normal"] {
+    font-size: 100%;   /* 16px base — default */
+}
+
+html[data-font-size="large"] {
+    font-size: 115%;   /* ~18.4px base */
+}
+
+html[data-font-size="xlarge"] {
+    font-size: 130%;   /* ~20.8px base */
+}
+
+/* ============================================================
+   THEME: BIOPHILIC EMERALD-OBSIDIAN LUXURY DARK MODE
+   ============================================================ */
+[data-theme="dark"] {
+    --clr-background:      #0B1619;   /* Deep Soothing Forest-Obsidian */
+    --clr-light:           #0B1619;   /* Replaces light mint background globally */
+    --clr-surface:         #102126;   /* Elevated Pine-Slate surface */
+    --clr-white:           #152A30;   /* Velvet Deep Teal-Slate card surface */
+    --clr-border:          #22414A;   /* Subtle luminous sage-teal border */
+
+    --clr-dark:            #ECFDF5;   /* Crisp Mint-Ivory for headings & labels */
+    --clr-text:            #D8F0EC;   /* Soft Pearl-Sage body text */
+    --clr-text-muted:      #8FB5AF;   /* Muted Sage-Silver secondary text */
+    --clr-text-light:      #658C86;   /* Placeholder & subtle hints */
+
+    --clr-primary:         #2DD4BF;   /* Luminous Healing Aqua-Mint (Teal 400) */
+    --clr-primary-light:   #5EEAD4;
+    --clr-primary-dark:    #0F766E;
+    --clr-secondary:       #34D399;   /* Vitality Emerald (Emerald 400) */
+    --clr-secondary-light: #6EE7B7;
+    --clr-accent:          #10B981;   /* Vibrant Wellness Emerald */
+    --clr-accent-light:    #34D399;
+
+    --shadow-sm:   0 2px 6px rgba(0, 0, 0, 0.35);
+    --shadow-md:   0 8px 24px -4px rgba(0, 0, 0, 0.45), 0 3px 8px -3px rgba(0, 0, 0, 0.35);
+    --shadow-lg:   0 18px 36px -6px rgba(0, 0, 0, 0.55), 0 6px 14px -4px rgba(0, 0, 0, 0.4);
+    --shadow-xl:   0 24px 48px -8px rgba(0, 0, 0, 0.65);
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="dark"] body {
+    background-color: var(--clr-background);
+    color: var(--clr-text);
+}
+
+/* Keep top bar, footer, and explicit dark sections rich deep obsidian */
+[data-theme="dark"] .top-bar {
+    background-color: #060E10;
+    border-bottom: 1px solid rgba(45, 212, 191, 0.12);
+    color: rgba(236, 253, 245, 0.85);
+}
+
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] .section--dark {
+    background: linear-gradient(180deg, #091417 0%, #050B0D 100%);
+    color: rgba(236, 253, 245, 0.82);
+    border-top: 1px solid var(--clr-border);
+}
+
+[data-theme="dark"] .site-header {
+    background-color: rgba(11, 22, 25, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom-color: var(--clr-border);
+}
+
+/* Preserve pure white text on colored buttons, hero, and footer headings */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .btn-danger,
+[data-theme="dark"] .hero__title,
+[data-theme="dark"] .tip-banner__icon,
+[data-theme="dark"] .tip-banner__badge,
+[data-theme="dark"] .branch-card--main::before,
+[data-theme="dark"] .footer-col__title,
+[data-theme="dark"] .footer-brand__name,
+[data-theme="dark"] .footer-branch strong {
+    color: #FFFFFF;
+}
+
+[data-theme="dark"] .btn-primary {
+    background: linear-gradient(135deg, #10B981 0%, #0D9488 100%);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+    background: linear-gradient(135deg, #34D399 0%, #14B8A6 100%);
+    box-shadow: 0 8px 25px rgba(52, 211, 153, 0.35);
+}
+
+[data-theme="dark"] .card, 
+[data-theme="dark"] .branch-card, 
+[data-theme="dark"] .service-card, 
+[data-theme="dark"] .doctor-card, 
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .exercise-card,
+[data-theme="dark"] .instructions-card,
+[data-theme="dark"] .filter-card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .order-card,
+[data-theme="dark"] .store-filter-sidebar {
+    background-color: var(--clr-white);
+    border-color: var(--clr-border);
+    box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] .branch-card:hover,
+[data-theme="dark"] .service-card:hover,
+[data-theme="dark"] .doctor-card:hover,
+[data-theme="dark"] .product-card:hover,
+[data-theme="dark"] .exercise-card:hover {
+    border-color: rgba(45, 212, 191, 0.45);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(45, 212, 191, 0.08);
+}
+
+[data-theme="dark"] .nav-link {
+    color: var(--clr-text);
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .nav-link--active {
+    background-color: rgba(45, 212, 191, 0.12);
+    color: var(--clr-primary);
+}
+
+[data-theme="dark"] .section--alt {
+    background-color: var(--clr-surface);
+}
+
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #07191E 0%, #0C2D33 50%, #0A3A36 100%);
+}
+
+[data-theme="dark"] .doctors-hero {
+    background: linear-gradient(135deg, #092228 0%, #0D3B38 100%) !important;
+}
+
+[data-theme="dark"] .btn-outline {
+    border-color: rgba(236, 253, 245, 0.35);
+    color: #ECFDF5;
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    background-color: rgba(45, 212, 191, 0.15);
+    border-color: var(--clr-primary);
+}
+
+[data-theme="dark"] .cart-drawer {
+    background-color: var(--clr-surface);
+    border-color: var(--clr-border);
+}
+
+[data-theme="dark"] .drawer-header,
+[data-theme="dark"] .drawer-summary {
+    border-color: var(--clr-border);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background-color: #0E1D21 !important;
+    color: var(--clr-text) !important;
+    border-color: var(--clr-border) !important;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] select:focus,
+[data-theme="dark"] textarea:focus {
+    border-color: var(--clr-primary) !important;
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.18) !important;
+}
+
+/* Harmonize any inline white/pastel containers in dark mode */
+[data-theme="dark"] [style*="background:white"],
+[data-theme="dark"] [style*="background: white"],
+[data-theme="dark"] [style*="background:#fff"],
+[data-theme="dark"] [style*="background: #fff"] {
+    background: var(--clr-white) !important;
+    color: var(--clr-text) !important;
+    border-color: var(--clr-border) !important;
+}
+
+[data-theme="dark"] [style*="background:#fee2e2"],
+[data-theme="dark"] [style*="background: #fee2e2"] {
+    background: rgba(239, 68, 68, 0.16) !important;
+    color: #FCA5A5 !important;
+    border: 1px solid rgba(239, 68, 68, 0.35) !important;
+}
+
+[data-theme="dark"] [style*="background:#d1fae5"],
+[data-theme="dark"] [style*="background: #d1fae5"],
+[data-theme="dark"] [style*="background:#dcfce7"] {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #6EE7B7 !important;
+    border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] [style*="background:#e0f2fe"],
+[data-theme="dark"] [style*="background: #e0f2fe"] {
+    background: rgba(45, 212, 191, 0.12) !important;
+    color: var(--clr-text) !important;
+}
+
+
+/* ============================================================
+   PREFERS REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .fade-in-up,
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   ACCESSIBILITY CONTROLS TOOLBAR
+   ============================================================ */
+.a11y-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.a11y-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-bold);
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    opacity: 0.7;
+    transition: opacity var(--transition-base), background var(--transition-base);
+    cursor: pointer;
+    min-width: 32px;
+    min-height: 32px;
+}
+
+.a11y-btn:hover,
+.a11y-btn.active {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.a11y-btn--theme {
+    width: auto;
+    padding-inline: var(--space-sm);
+    gap: 4px;
+}
+
+.a11y-divider {
+    width: 1px;
+    height: 20px;
+    background: currentColor;
+    opacity: 0.2;
+}

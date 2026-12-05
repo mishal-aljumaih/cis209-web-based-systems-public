@@ -1,0 +1,443 @@
+/**
+ * Project: Rakeeza Physio & Rehab Web System
+ * Tier: Presentation Layer - Reusable UI Components
+ * Description: Component styling — buttons, badges, alerts, forms,
+ *              and staggered entrance animations.
+ */
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-family: var(--font-sans);
+    font-weight: var(--fw-semibold);
+    font-size: var(--fs-base);
+    line-height: 1;
+    padding: 14px var(--space-xl);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+    white-space: nowrap;
+    min-height: 48px;
+}
+
+.btn:focus-visible {
+    outline: 3px solid var(--clr-accent);
+    outline-offset: 3px;
+}
+
+/* Primary Button */
+.btn-primary {
+    background: linear-gradient(135deg, var(--clr-secondary) 0%, var(--clr-primary) 100%);
+    color: #FFFFFF;
+    border-color: transparent;
+    box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--clr-accent) 0%, var(--clr-secondary) 100%);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.36);
+    transform: translateY(-2px);
+    color: #FFFFFF;
+}
+
+/* Secondary Button */
+.btn-secondary {
+    background: var(--clr-primary);
+    color: #FFFFFF;
+    border-color: transparent;
+}
+
+.btn-secondary:hover {
+    background: var(--clr-primary-light);
+    transform: translateY(-2px);
+    color: #FFFFFF;
+}
+
+/* Outline Button */
+.btn-outline {
+    background: transparent;
+    color: var(--clr-white);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.7);
+    color: var(--clr-white);
+}
+
+/* Outline on light backgrounds */
+.btn-outline-primary {
+    background: transparent;
+    color: var(--clr-primary);
+    border-color: var(--clr-primary);
+}
+
+.btn-outline-primary:hover {
+    background: var(--clr-primary);
+    color: var(--clr-white);
+}
+
+/* Danger Button */
+.btn-danger {
+    background: var(--clr-danger);
+    color: var(--clr-white);
+    border-color: transparent;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    color: var(--clr-white);
+}
+
+/* Button Sizes */
+.btn-lg {
+    font-size: var(--fs-lg);
+    padding: 16px var(--space-2xl);
+    min-height: 56px;
+}
+
+.btn-sm {
+    font-size: var(--fs-sm);
+    padding: 8px var(--space-lg);
+    min-height: 40px;
+}
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--clr-success);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--clr-warning);
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--clr-danger);
+}
+
+.badge-info {
+    background: rgba(5, 191, 219, 0.1);
+    color: var(--clr-accent);
+}
+
+.badge-primary {
+    background: rgba(10, 77, 104, 0.1);
+    color: var(--clr-primary);
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+.alert {
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #065f46;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    color: #92400e;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+/* ============================================================
+   FORM CONTROLS
+   ============================================================ */
+.form-group {
+    margin-bottom: var(--space-lg);
+}
+
+.form-label {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--clr-dark);
+    margin-bottom: var(--space-sm);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px var(--space-md);
+    background: var(--clr-white);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-base);
+    color: var(--clr-text);
+    transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    min-height: 48px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 3px rgba(5, 191, 219, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--clr-text-light);
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 12px center;
+    padding-left: 40px;
+}
+
+.form-feedback {
+    font-size: var(--fs-xs);
+    margin-top: var(--space-xs);
+}
+
+.form-feedback--valid {
+    color: var(--clr-success);
+}
+
+.form-feedback--invalid {
+    color: var(--clr-danger);
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 25, 82, 0.5);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-dialog {
+    background: var(--clr-white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-xl);
+    max-width: 520px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-lg);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-xl);
+    color: var(--clr-text-muted);
+    transition: background var(--transition-base);
+}
+
+.modal-close:hover {
+    background: var(--clr-surface);
+}
+
+/* ============================================================
+   STAGGERED ENTRANCE ANIMATIONS
+   ============================================================ */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-delay-1 { animation-delay: 0.1s; }
+.stagger-delay-2 { animation-delay: 0.2s; }
+.stagger-delay-3 { animation-delay: 0.3s; }
+.stagger-delay-4 { animation-delay: 0.4s; }
+.stagger-delay-5 { animation-delay: 0.5s; }
+
+/* Intersection Observer driven */
+.reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.reveal {
+    transform: translateY(40px);
+}
+
+.reveal-left {
+    transform: translateX(40px); /* Adjusts perfectly in LTR, mirrors in RTL context */
+}
+
+.reveal-right {
+    transform: translateX(-40px);
+}
+
+.reveal-scale {
+    transform: scale(0.9);
+}
+
+.reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+    opacity: 1;
+    transform: translate(0) scale(1);
+}
+
+/* ============================================================
+   CARD HOVER MICRO-INTERACTIONS
+   ============================================================ */
+/* Lift effect — cards float up slightly with enhanced shadow on hover */
+.card-hover {
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 32px rgba(10, 77, 104, 0.12);
+}
+
+/* Image zoom on hover inside cards */
+.img-hover-zoom {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.img-hover-zoom img {
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.08);
+}
+
+/* Button press-down effect */
+.btn-press:active {
+    transform: scale(0.97);
+}
+
+/* Animated underline for nav/text links */
+.link-underline {
+    position: relative;
+    text-decoration: none;
+}
+
+.link-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--clr-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.link-underline:hover::after {
+    transform: scaleX(1);
+}
+
+/* Pulse glow for accent badges or live indicators */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(5, 191, 219, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(5, 191, 219, 0); }
+}
+
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Counter number styling */
+.counter {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--fw-bold);
+}
+
+/* ============================================================
+   ACCESSIBILITY: Respect Reduced Motion Preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    /* Kill all transitions and animations for users who prefer reduced motion */
+    .reveal, .reveal-left, .reveal-right, .reveal-scale,
+    .fade-in-up, .card-hover, .img-hover-zoom img,
+    .link-underline::after, .btn-press {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+
+    .pulse-glow {
+        animation: none !important;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE — COMPONENTS
+   ============================================================ */
+@media (max-width: 768px) {
+    .btn-lg {
+        width: 100%;
+    }
+}
